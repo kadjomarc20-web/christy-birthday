@@ -27,7 +27,7 @@ export function Hero() {
           <FadeIn onLoad delay={0.2}>
             <p className="eyebrow mb-5">{hero.eyebrow}</p>
           </FadeIn>
-          <h1 className="text-[clamp(3.2rem,8.5vw,7.6rem)] leading-[1.02] tracking-[-0.035em]">
+          <h1 className="text-[clamp(2.9rem,7.4vw,7rem)] leading-[1.02] tracking-[-0.035em]">
             {hero.title.map((line, i) => (
               <span key={line} className="block">
                 <TextReveal text={line} delay={0.3 + i * 0.25} />

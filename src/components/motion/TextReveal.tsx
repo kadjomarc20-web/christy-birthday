@@ -16,7 +16,8 @@ export function TextReveal({ text, delay = 0, className }: { text: string; delay
           <Fragment key={w}>
             {/* L'espace reste HORS du inline-block, sinon le navigateur le supprime */}
             {w > 0 && " "}
-            <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+            {/* nowrap : un mot ne se coupe jamais en deux, même s'il est très large */}
+            <span className="inline-block overflow-hidden whitespace-nowrap pb-[0.12em] align-bottom">
               {[...word].map((letter) => {
                 const i = index++;
                 return (
