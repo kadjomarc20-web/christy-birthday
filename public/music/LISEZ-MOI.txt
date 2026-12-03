@@ -1,0 +1,2 @@
+(Optionnel) Mets ici votre chanson en .mp3 puis indique son chemin dans src/data/site.ts :
+  music: "music/notre-chanson.mp3"

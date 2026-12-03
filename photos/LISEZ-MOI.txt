@@ -1,7 +1,0 @@
-Dépose tes photos ici avec ces noms exacts (format .jpg) :
-
-  hero-1.jpg, hero-2.jpg, hero-3.jpg   → les 3 polaroïds du haut
-  moment-1.jpg ... moment-5.jpg        → la galerie "Quelques moments"
-
-Conseil : photos en portrait, ~1200px de large max, pour que le site charge vite.
-Tu peux changer les noms / ajouter des moments dans js/config.js.

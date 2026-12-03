@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Les classes dark: suivent la classe .dark sur <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ── Palette ─────────────────────────────────────────────── */
+:root {
+  --bg: #fdf6ef;          /* crème */
+  --bg-soft: #fbe8ec;     /* rose poudré (héro, sections alternées) */
+  --surface: #ffffff;     /* cartes */
+  --text: #2b0a16;        /* texte principal */
+  --muted: #6b4a55;       /* texte secondaire */
+  --line: #ecd6dc;        /* bordures */
+  --accent: #6e1634;      /* bordeaux signature */
+  --accent-soft: #f6dde4; /* survols, badges */
+  --on-accent: #fdf6ef;   /* texte sur l'accent */
+  --rose: #e58fa8;        /* cœurs, détails */
+  --gold: #c9a35c;        /* détails dorés */
+  --wine: #4a0d22;        /* rideau du chargement, invitation */
+  --paper: #fbf3e6;       /* papier de la lettre */
+}
+.dark {
+  color-scheme: dark;
+  --bg: #170a10;
+  --bg-soft: #22101a;
+  --surface: #2a1520;
+  --text: #f8e9ee;
+  --muted: #c4a6b1;
+  --line: #43263a;
+  --accent: #f08fab;      /* rose éclairci pour rester lisible sur fond sombre */
+  --accent-soft: #3a1a28;
+  --on-accent: #2a0a16;
+  --rose: #f08fab;
+  --gold: #d9b56f;
+  --wine: #3a0a1b;
+  --paper: #f3e7d3;       /* la lettre reste du papier, juste un peu moins éclatant */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-rose: var(--rose);
+  --color-gold: var(--gold);
+  --color-wine: var(--wine);
+  --color-paper: var(--paper);
+
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  --font-script: "Parisienne", cursive;
+  --font-hand: "Caveat", cursive;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+html { overflow-x: hidden; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+  transition: background-color .4s, color .4s;
+}
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; }
+
+@utility eyebrow {
+  font-size: .78rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Bandeau défilant : voir components/motion/Marquee.tsx */
+.marquee { animation: marquee var(--marquee-duration, 30s) linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Cœur qui bat (page Toi) */
+.heartbeat { transform-origin: 50% 55%; animation: beat 1.4s ease-in-out infinite; }
+@keyframes beat { 0%, 40%, 100% { transform: scale(1); } 20% { transform: scale(1.1); } 30% { transform: scale(.97); } }
+
+/* Lignes du papier à lettre */
+.paper-lines {
+  background-image:
+    repeating-linear-gradient(transparent 0 37px, rgb(74 13 34 / .08) 37px 38px),
+    radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--paper), white 40%), var(--paper));
+  background-position: 0 14px, 0 0;
+}
+
+/* Photo manquante : dégradé + « ta photo ici » */
+.photo-fallback { background-image: linear-gradient(135deg, #f6c3d0, #e58fa8 45%, #b94a6c); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .heartbeat { animation: none; }
+}

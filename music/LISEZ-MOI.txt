@@ -1,2 +1,0 @@
-(Optionnel) Mets ici votre chanson en .mp3 puis indique son chemin dans js/config.js :
-  music: "music/notre-chanson.mp3"
