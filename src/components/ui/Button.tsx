@@ -26,6 +26,8 @@ type Props = {
   variant?: Variant;
   size?: Size;
   className?: string;
+  /** Transition de page pour un lien interne (ex. "velvet") */
+  transition?: string;
   children: React.ReactNode;
 } & Omit<React.ComponentPropsWithoutRef<"button">, "className" | "children">;
 
@@ -33,9 +35,14 @@ type Props = {
 //  - to   → lien interne (react-router)
 //  - href → lien externe (nouvel onglet)
 //  - sinon → vrai <button> (onClick, type="submit", disabled…)
-export function Button({ to, href, variant = "primary", size = "md", className, children, ...rest }: Props) {
+export function Button({ to, href, variant = "primary", size = "md", className, transition, children, ...rest }: Props) {
   const classes = cn(base, variants[variant], sizes[size], className);
-  if (to) return <Link to={to} className={classes}>{children}</Link>;
+  if (to)
+    return (
+      <Link to={to} data-transition={transition} className={classes}>
+        {children}
+      </Link>
+    );
   if (href)
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>

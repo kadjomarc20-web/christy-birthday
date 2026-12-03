@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { NavLinks } from "./NavLinks";
 
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
-  const close = () => setIsOpen(false);
+  const { pathname } = useLocation();
+
+  // Le menu se ferme quand la page change (sous la transition)
+  useEffect(() => setIsOpen(false), [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -37,7 +41,7 @@ export function MobileMenu() {
             transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
             className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-bg"
           >
-            <NavLinks layoutId="nav-pill-mobile" onNavigate={close} className="flex flex-col items-center gap-4 font-serif text-4xl" />
+            <NavLinks layoutId="nav-pill-mobile" className="flex flex-col items-center gap-4 font-serif text-4xl" />
           </motion.div>
         )}
       </AnimatePresence>,

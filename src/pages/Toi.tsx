@@ -38,7 +38,7 @@ export default function Toi() {
           </FadeIn>
           <Reasons />
           <div className="mt-12">
-            <Button to="/nous" variant="outline">Chapitre suivant : nous →</Button>
+            <Button to="/photos" variant="outline">Chapitre suivant : tes photos →</Button>
           </div>
         </div>
       </section>

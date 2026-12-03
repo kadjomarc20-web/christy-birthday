@@ -1,8 +1,8 @@
-Dépose tes photos ici avec ces noms (format .jpg) :
+Dépose ses photos ici avec ces noms (format .jpg) :
 
   hero-1.jpg, hero-2.jpg, hero-3.jpg   → les 3 polaroïds de l'accueil
-  moment-1.jpg ... moment-5.jpg        → la galerie de la page « Nous »
+  photo-1.jpg ... photo-8.jpg          → la page « Photos » (rien qu'elle)
 
-Conseil : photos en portrait, ~1200px de large max, pour que le site charge vite.
-Pour changer les noms / ajouter des photos : src/data/home.ts et src/data/nous.ts.
+Conseil : photos en portrait (format 4/5), ~1200px de large max, pour que le site charge vite.
+Pour changer les noms, les légendes ou ajouter des photos : src/data/home.ts et src/data/photos.ts.
 Tant qu'une photo manque, un joli dégradé « ta photo ici » s'affiche.

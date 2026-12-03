@@ -12,7 +12,7 @@ export const router = createBrowserRouter(
       children: [
         { path: "/", element: <Home /> },
         { path: "/toi", lazy: page(() => import("@/pages/Toi")) },
-        { path: "/nous", lazy: page(() => import("@/pages/Nous")) },
+        { path: "/photos", lazy: page(() => import("@/pages/Photos")) },
         { path: "/invitation", lazy: page(() => import("@/pages/Invitation")) },
         { path: "*", lazy: page(() => import("@/pages/NotFound")) },
       ],

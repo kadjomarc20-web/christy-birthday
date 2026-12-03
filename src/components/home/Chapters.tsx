@@ -15,6 +15,7 @@ export function Chapters() {
             <Tilt>
               <Link
                 to={c.to}
+                data-transition={c.transition ?? "columns"}
                 className="group flex h-full flex-col justify-between gap-12 rounded-3xl border border-line bg-surface p-8 shadow-[0_30px_60px_-40px_rgba(74,13,34,.35)] transition-colors hover:border-accent/40"
               >
                 <div className="flex items-start justify-between">

@@ -4,11 +4,11 @@ import { navLinks } from "@/data/site";
 import { cn } from "@/lib/cn";
 
 // Liens de navigation ; la pastille de la page active glisse d'un lien à l'autre (layoutId).
-export function NavLinks({ className, layoutId = "nav-pill", onNavigate }: { className?: string; layoutId?: string; onNavigate?: () => void }) {
+export function NavLinks({ className, layoutId = "nav-pill" }: { className?: string; layoutId?: string }) {
   return (
     <nav className={className}>
       {navLinks.map((l) => (
-        <NavLink key={l.to} to={l.to} end={l.to === "/"} onClick={onNavigate} className="relative px-4 py-2">
+        <NavLink key={l.to} to={l.to} end={l.to === "/"} data-transition={l.transition} className="relative px-4 py-2">
           {({ isActive }) => (
             <>
               {isActive && (

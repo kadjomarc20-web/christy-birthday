@@ -8,10 +8,17 @@ Architecture reprise du site `restaurant` (mêmes briques : `data/`, `ui/`, `mot
 1. **Chargement** : un cœur se dessine (0 → 100 %), se remplit, bat, rétrécit, puis s'ouvre comme une fenêtre sur le site pendant que le rideau remonte.
 2. **Accueil** : titre lettre par lettre, polaroïds qui suivent la souris, pluie de cœurs, bandeau défilant, cartes « chapitres ».
 3. **Toi** : texte qui s'allume au scroll, 4 cartes 3D, cœur cliquable avec 12 raisons.
-4. **Nous** : galerie horizontale épinglée au scroll.
+4. **Photos** : rien qu'elle. Ses photos en polaroïds qui tournent en 3D au scroll (technique *Rotating On-Scroll Animations* de Codrops), son prénom en grand derrière.
 5. **Invitation** : formulaire (bouton « Non » qui fuit) → lettre manuscrite qui s'écrit → téléchargement en PNG → pliage, enveloppe, sceau, « Demande envoyée avec succès ».
 
-Mode **clair / sombre** (bouton lune/soleil, mémorisé), transitions entre pages, animations réduites si le téléphone le demande.
+Mode **clair / sombre** (bouton lune/soleil, mémorisé), animations réduites si le téléphone le demande.
+
+**Transitions entre les pages** (même cycle que le kit *Interlude* de Codrops) : la transition couvre l'écran, la page change dessous, puis la transition la dévoile. Trois au choix :
+- `heart` (par défaut) : un cœur grandit depuis le clic, puis la page s'ouvre en cœur au centre ;
+- `velvet` : rideau de théâtre en velours (vers l'invitation) ;
+- `columns` : colonnes qui montent puis repartent (cartes « chapitres »).
+
+Un lien choisit sa transition avec `data-transition="velvet"` (ou `transition="velvet"` sur `Button`). Le bouton retour du navigateur rejoue l'ouverture en cœur.
 
 ## Personnaliser : tout est dans `src/data/`
 
@@ -20,9 +27,9 @@ Mode **clair / sombre** (bouton lune/soleil, mémorisé), transitions entre page
 | `site.ts` | prénom, ta signature, date, **WhatsApp**, Formspree, musique, menu |
 | `home.ts` | textes de l'accueil, polaroïds, bandeau, chapitres |
 | `toi.ts` | la grande phrase, les 4 qualités, les 12 raisons |
-| `nous.ts` | la galerie (photos + légendes) |
+| `photos.ts` | ses photos et leurs légendes |
 | `invitation.ts` | textes de l'invitation, envies proposées, textes du bouton « Non » |
-| `motion.ts` | vitesse/intensité des animations |
+| `motion.ts` | vitesse/intensité des animations, transition par défaut, angles de la galerie 3D |
 | `src/components/invitation/letter.ts` | le texte de la lettre |
 
 **Photos** → `public/photos/` (voir `LISEZ-MOI.txt`). **Musique** → `public/music/`.
@@ -53,14 +60,15 @@ npm run preview   # tester la version finale
 ```
 src/
 ├── app/            App (chargement → site) et router (pages chargées à la demande)
-├── pages/          Home, Toi, Nous, Invitation, NotFound — assemblent les composants
+├── pages/          Home, Toi, Photos, Invitation, NotFound — assemblent les composants
 ├── data/           TOUT le contenu modifiable
 ├── components/
 │   ├── ui/         Button, Section, Field, Photo, HeartIcon
 │   ├── motion/     FadeIn, TextReveal, WordsOnScroll, Stagger, Tilt, Magnetic, Marquee
-│   ├── layout/     Layout, Navbar, NavLinks, MobileMenu, ThemeToggle, Footer, PageTransition
+│   ├── layout/     Layout, Navbar, NavLinks, MobileMenu, ThemeToggle, Footer
 │   ├── effects/    HeartLoader, HeartsCanvas, MusicButton
-│   ├── home/ toi/ nous/      sections propres à chaque page
+│   ├── transitions/ TransitionLayer (le moteur) + heart, velvet, columns (une transition par fichier)
+│   ├── home/ toi/ photos/    sections propres à chaque page (photos : RotatingGallery, RotatingPhoto)
 │   └── invitation/ InviteForm, RunawayButton, MoodChips, Letter, Envelope, LetterOverlay
 │                   + schema.ts (zod), letter.ts, message.ts, sendAnswer.ts
 ├── context/        ThemeContext (clair/sombre)

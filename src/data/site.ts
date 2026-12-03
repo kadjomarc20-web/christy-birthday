@@ -17,12 +17,13 @@ export const site = {
   music: "",
 } as const;
 
-export const navLinks = [
+/** Menu. `transition` : la transition jouée en cliquant (voir data/motion.ts) */
+export const navLinks: { to: string; label: string; transition?: string }[] = [
   { to: "/", label: "Accueil" },
   { to: "/toi", label: "Toi" },
-  { to: "/nous", label: "Nous" },
-  { to: "/invitation", label: "Invitation" },
-] as const;
+  { to: "/photos", label: "Photos" },
+  { to: "/invitation", label: "Invitation", transition: "velvet" },
+];
 
 export const whatsappUrl = (numero: string, message = "") =>
   `https://wa.me/${numero}${message ? `?text=${encodeURIComponent(message)}` : ""}`;

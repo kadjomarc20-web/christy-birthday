@@ -25,4 +25,21 @@ export const motionSettings = {
 
   /** Lettre : temps max pour « écrire » toute la lettre, en secondes */
   letterWriteSeconds: 11,
+
+  /** Changement de page : transition par défaut et durées (couvrir / dévoiler), en secondes.
+   *  Transitions disponibles : "heart", "velvet", "columns" (voir components/transitions). */
+  pageTransition: {
+    default: "heart",
+    coverSeconds: 0.8,
+    revealSeconds: 1,
+  },
+
+  /** Page Photos : rotation 3D des photos au scroll (degrés) et recul au milieu (px) */
+  gallery: {
+    perspective: 900,
+    rotateX: [70, 120],
+    rotateY: [-20, 20],
+    rotateZ: [-20, 20],
+    depth: 60,
+  },
 } as const;
