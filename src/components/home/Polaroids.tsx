@@ -1,8 +1,8 @@
-import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { motion, useTransform, type MotionValue } from "motion/react";
 import { polaroids } from "@/data/home";
 import { Photo } from "@/components/ui/Photo";
 import { HeartIcon } from "@/components/ui/HeartIcon";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useTilt } from "@/hooks/useTilt";
 
 const layout = [
   { className: "left-[4%] top-[6%] h-[70%] w-[58%] z-[2]", rotate: -7, depth: 14 },
@@ -10,20 +10,13 @@ const layout = [
   { className: "right-[8%] bottom-0 h-[56%] w-[50%] z-[3]", rotate: -2, depth: 34 },
 ];
 
-// Les 3 polaroïds du héro : arrivée en rebond, puis ils suivent légèrement la souris.
+// Les 3 polaroïds du héro : arrivée en rebond, puis ils suivent la souris
+// (ou l'inclinaison du téléphone), chacun à sa profondeur.
 export function Polaroids() {
-  const finePointer = useMediaQuery("(pointer: fine)");
-  const mx = useSpring(useMotionValue(0), { stiffness: 60, damping: 15 });
-  const my = useSpring(useMotionValue(0), { stiffness: 60, damping: 15 });
-
-  const onMove = (e: React.PointerEvent) => {
-    if (!finePointer) return;
-    mx.set(e.clientX / innerWidth - 0.5);
-    my.set(e.clientY / innerHeight - 0.5);
-  };
+  const { x: mx, y: my } = useTilt();
 
   return (
-    <div onPointerMove={onMove} className="relative h-[340px] sm:h-[420px] md:h-[min(560px,62vh)]">
+    <div className="relative h-[340px] sm:h-[420px] md:h-[min(560px,62vh)]">
       {polaroids.map((p, i) => (
         <PolaroidCard key={p.src} index={i} mx={mx} my={my} {...p} />
       ))}
@@ -37,7 +30,7 @@ export function Polaroids() {
   );
 }
 
-type CardProps = { index: number; src: string; caption: string; mx: ReturnType<typeof useSpring>; my: ReturnType<typeof useSpring> };
+type CardProps = { index: number; src: string; caption: string; mx: MotionValue<number>; my: MotionValue<number> };
 
 function PolaroidCard({ index, src, caption, mx, my }: CardProps) {
   const { className, rotate, depth } = layout[index];

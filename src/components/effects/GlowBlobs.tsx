@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
+import { useTilt } from "@/hooks/useTilt";
 import { cn } from "@/lib/cn";
 
 // Taches de couleur floues qui dérivent lentement : le fond coloré dont le verre a besoin.
@@ -11,8 +12,12 @@ const blobs = [
 
 export function GlowBlobs({ className }: { className?: string }) {
   const still = useReducedMotion();
+  // Les taches glissent dans le sens inverse de la souris / de l'inclinaison : effet de profondeur
+  const tilt = useTilt({ stiffness: 30, damping: 14 });
+  const x = useTransform(tilt.x, (v) => v * -80);
+  const y = useTransform(tilt.y, (v) => v * -60);
   return (
-    <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden", className)}>
+    <motion.div aria-hidden style={{ x, y }} className={cn("pointer-events-none absolute -inset-20 -z-10 overflow-hidden", className)}>
       {blobs.map((b, i) => (
         <motion.div
           key={i}
@@ -22,6 +27,6 @@ export function GlowBlobs({ className }: { className?: string }) {
           transition={{ duration: b.duration, repeat: Infinity, ease: "easeInOut" }}
         />
       ))}
-    </div>
+    </motion.div>
   );
 }

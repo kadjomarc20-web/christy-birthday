@@ -2,6 +2,8 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { reasons } from "@/data/toi";
 import { burstFrom } from "@/lib/burst";
+import { sound } from "@/lib/audio/sound";
+import { vibrate } from "@/lib/haptics";
 import { HeartIcon } from "@/components/ui/HeartIcon";
 
 // Un cœur qui bat : chaque clic affiche une raison (et une petite explosion de cœurs).
@@ -11,6 +13,8 @@ export function Reasons() {
   const next = (e: React.MouseEvent<HTMLButtonElement>) => {
     setI((v) => (v + 1) % reasons.length);
     burstFrom(e.currentTarget, 10);
+    sound.play("pop");
+    vibrate(15);
   };
 
   return (

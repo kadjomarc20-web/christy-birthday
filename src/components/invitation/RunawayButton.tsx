@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "motion/react";
 import { noTexts } from "@/data/invitation";
+import { sound } from "@/lib/audio/sound";
+import { vibrate } from "@/lib/haptics";
 
 // Le bouton « Non » qui s'enfuit dès qu'on essaie de cliquer dessus.
 // Il reste dans la partie visible de `bounds` (la carte d'invitation).
@@ -26,6 +28,8 @@ export function RunawayButton({ bounds, onFlee }: { bounds: React.RefObject<HTML
     animate(x, tx - baseLeft, opts);
     animate(y, ty - baseTop, opts);
     animate(rotate, Math.random() * 20 - 10, opts);
+    sound.play("pop");
+    vibrate(10);
     const next = count + 1;
     setCount(next);
     onFlee(next);

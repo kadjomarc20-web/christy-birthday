@@ -3,6 +3,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { TransitionLayer } from "@/components/transitions/TransitionLayer";
 import { MusicButton } from "@/components/effects/MusicButton";
+import { SmoothScroll } from "./SmoothScroll";
 
 export function Layout() {
   return (
@@ -13,6 +14,7 @@ export function Layout() {
       </main>
       <Footer />
       <MusicButton />
+      <SmoothScroll />
       {/* Calque des transitions de page (cœur, rideau de velours, colonnes) */}
       <TransitionLayer />
     </div>

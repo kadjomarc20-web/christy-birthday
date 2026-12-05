@@ -4,6 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "motion/react";
 import { invitation } from "@/data/invitation";
 import { burstFrom } from "@/lib/burst";
+import { sound } from "@/lib/audio/sound";
+import { vibrate } from "@/lib/haptics";
 import { Field, inputClass } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
 import { inviteSchema, type InviteValues } from "./schema";
@@ -23,6 +25,8 @@ export function InviteForm({ onAccept }: { onAccept: (v: InviteValues) => void }
   const submit = (v: InviteValues, e?: React.BaseSyntheticEvent) => {
     const btn = (e?.nativeEvent as SubmitEvent | undefined)?.submitter;
     if (btn) burstFrom(btn, 18);
+    sound.play("chime");
+    vibrate([30, 40, 30]);
     setTimeout(() => onAccept(v), 350);
   };
   const invalid = () => card.current?.animate([{ transform: "translateX(-8px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 400 });

@@ -1,34 +1,23 @@
-import { useRef, useState } from "react";
-import { site } from "@/data/site";
-import { asset } from "@/lib/asset";
+import { sound, useSoundOn } from "@/lib/audio/sound";
 import { cn } from "@/lib/cn";
 
-// Bouton musique flottant (affiché seulement si site.music est rempli).
+// Bouton son flottant (pastille de verre) : coupe ou relance la musique et les bruitages.
 export function MusicButton() {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  if (!site.music) return null;
-
-  const toggle = () => {
-    const a = audio.current!;
-    if (a.paused) a.play().then(() => setPlaying(true)).catch(() => {});
-    else (a.pause(), setPlaying(false));
-  };
-
+  const on = useSoundOn();
   return (
     <>
-      <audio ref={audio} src={asset(site.music)} loop preload="none" />
       <button
         type="button"
-        onClick={toggle}
-        aria-label={playing ? "Couper la musique" : "Lancer la musique"}
-        className="fixed right-5 bottom-5 z-50 grid h-13 w-13 cursor-pointer place-items-center rounded-full bg-accent shadow-lg"
+        onClick={() => sound.toggle()}
+        aria-label={on ? "Couper le son" : "Activer le son"}
+        aria-pressed={on}
+        className="glass fixed right-5 bottom-5 z-50 grid h-13 w-13 cursor-pointer place-items-center rounded-full text-accent"
       >
         <span className="flex h-4.5 items-end gap-[3px]">
           {[0, 0.2, 0.4].map((d) => (
             <i
               key={d}
-              className={cn("block h-1.5 w-[3px] rounded bg-on-accent", playing && "animate-[eq_.9s_ease-in-out_infinite]")}
+              className={cn("block h-1.5 w-[3px] rounded bg-current", on && "animate-[eq_.9s_ease-in-out_infinite]", !on && "opacity-50")}
               style={{ animationDelay: `${d}s` }}
             />
           ))}

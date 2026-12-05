@@ -8,6 +8,7 @@ import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/caveat/400.css";
 import "@fontsource/caveat/600.css";
 import "@fontsource/parisienne/400.css";
+import "lenis/dist/lenis.css";
 import "@/styles/globals.css";
 
 createRoot(document.getElementById("root")!).render(

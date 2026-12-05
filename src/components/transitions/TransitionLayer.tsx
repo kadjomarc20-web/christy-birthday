@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { getTransition, type TransitionContext } from ".";
+import { scrollToTop } from "@/lib/smoothScroll";
+import { sound } from "@/lib/audio/sound";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const frames = (n: number) => new Promise<void>((r) => { const tick = () => (--n <= 0 ? r() : requestAnimationFrame(tick)); requestAnimationFrame(tick); });
@@ -60,10 +62,11 @@ export function TransitionLayer() {
       const box = a.getBoundingClientRect();
       const ctx = e.detail === 0 ? context(box.left + box.width / 2, box.top + box.height / 2) : context(e.clientX, e.clientY);
       begin();
+      sound.play("whoosh");
       try {
         await t.cover(ctx);
         await navigate(to); // attend aussi le chargement du code de la page
-        scrollTo(0, 0);
+        scrollToTop();
         await frames(2);
         // reveal() reconstruit tout de suite un écran couvert : pas de flash entre les deux
         layer.current!.replaceChildren();
@@ -82,7 +85,7 @@ export function TransitionLayer() {
     if (first.current) return void (first.current = false);
     if (navType !== "POP" || busy.current) return;
     begin();
-    scrollTo(0, 0);
+    scrollToTop();
     getTransition().reveal(context(innerWidth / 2, innerHeight / 2)).finally(end);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 

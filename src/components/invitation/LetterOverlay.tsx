@@ -6,6 +6,9 @@ import { site, whatsappUrl } from "@/data/site";
 import { success } from "@/data/invitation";
 import { motionSettings } from "@/data/motion";
 import { burstFrom } from "@/lib/burst";
+import { lockScroll } from "@/lib/smoothScroll";
+import { sound } from "@/lib/audio/sound";
+import { vibrate } from "@/lib/haptics";
 import { Button } from "@/components/ui/Button";
 import { Letter } from "./Letter";
 import { Envelope } from "./Envelope";
@@ -30,8 +33,8 @@ export function LetterOverlay({ values, instant, onEdit, onReplay }: Props) {
   const blocks = useMemo(() => letterBlocks(values), [values]);
 
   useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => void (document.body.style.overflow = "");
+    lockScroll(true);
+    return () => lockScroll(false);
   }, []);
 
   // 1. Écriture mot par mot
@@ -99,6 +102,9 @@ export function LetterOverlay({ values, instant, onEdit, onReplay }: Props) {
     const aboveY = box.top - (r0.height * sy) / 2 - 30 - (r0.top + r0.height / 2);
     const insideY = box.top + box.height * 0.54 - (r0.top + r0.height / 2);
     const p = { transformPerspective: 900 };
+    sound.play("pop");
+    setTimeout(() => sound.play("paper"), 750);
+    setTimeout(() => sound.play("paper"), 1500);
     const ease = [0.65, 0, 0.35, 1] as const;
 
     await animate([
@@ -116,16 +122,18 @@ export function LetterOverlay({ values, instant, onEdit, onReplay }: Props) {
       [el, { y: insideY }, { duration: 0.7, ease: "easeIn" }],
     ]);
     flap.style.zIndex = "5";
-    await animate([
-      [flap, { transform: "perspective(800px) rotateX(0deg)" }, { duration: 0.6, ease }],
-      [seal, { opacity: 1, transform: "scale(1)" }, { duration: 0.5, type: "spring", bounce: 0.5 }],
-    ]);
+    sound.play("paper");
+    await animate(flap, { transform: "perspective(800px) rotateX(0deg)" }, { duration: 0.6, ease });
+    sound.play("seal");
+    vibrate([25, 50, 40]);
+    await animate(seal, { opacity: 1, transform: "scale(1)" }, { duration: 0.5, type: "spring", bounce: 0.5 });
     // petit saut de joie (l'enveloppe, le sceau et la lettre bougent ensemble)
     letterY.current = insideY;
     const jump = { duration: 0.7, times: [0, 0.35, 1], ease: "easeOut" as const };
     animate([...env, seal], { y: [0, -24, 0] }, jump);
     await animate(el, { y: [insideY, insideY - 24, insideY] }, jump);
     burstFrom(seal, 26);
+    sound.play("chime");
     setPhase("sent");
   };
 
@@ -151,6 +159,7 @@ export function LetterOverlay({ values, instant, onEdit, onReplay }: Props) {
       animate={{ clipPath: "circle(150% at 50% 100%)" }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1] }}
+      data-lenis-prevent
       className="fixed inset-0 z-[80] overflow-hidden bg-[radial-gradient(70%_60%_at_50%_30%,#6e1634,#2b0a16)]"
     >
       <div className={`absolute inset-0 flex flex-col items-center px-4 pt-[4vh] pb-12 ${phase === "sending" || phase === "sent" ? "overflow-hidden" : "overflow-y-auto"}`}>

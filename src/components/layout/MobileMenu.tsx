@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { NavLinks } from "./NavLinks";
+import { lockScroll } from "@/lib/smoothScroll";
 
 export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,7 +14,7 @@ export function MobileMenu() {
   useEffect(() => setIsOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    lockScroll(isOpen);
   }, [isOpen]);
 
   return (
@@ -35,6 +36,7 @@ export function MobileMenu() {
         {isOpen && (
           <motion.div
             id="mobile-menu"
+            data-lenis-prevent
             initial={{ clipPath: "circle(0% at 100% 0%)" }}
             animate={{ clipPath: "circle(150% at 100% 0%)" }}
             exit={{ clipPath: "circle(0% at 100% 0%)" }}
