@@ -18,6 +18,11 @@
   --gold: #c9a35c;        /* détails dorés */
   --wine: #4a0d22;        /* rideau du chargement, invitation */
   --paper: #fbf3e6;       /* papier de la lettre */
+  /* Verre (glassmorphism) */
+  --glass-bg: rgb(255 255 255 / .38);
+  --glass-border: rgb(255 255 255 / .7);
+  --glass-shine: rgb(255 255 255 / .8);
+  --glass-shadow: 0 24px 60px -30px rgb(74 13 34 / .45);
 }
 .dark {
   color-scheme: dark;
@@ -34,6 +39,10 @@
   --gold: #d9b56f;
   --wine: #3a0a1b;
   --paper: #f3e7d3;       /* la lettre reste du papier, juste un peu moins éclatant */
+  --glass-bg: rgb(255 255 255 / .06);
+  --glass-border: rgb(255 255 255 / .14);
+  --glass-shine: rgb(255 255 255 / .18);
+  --glass-shadow: 0 24px 60px -30px rgb(0 0 0 / .7);
 }
 
 @theme inline {
@@ -76,6 +85,26 @@ h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -
   text-transform: uppercase;
   font-weight: 500;
   color: var(--accent);
+}
+
+/* Verre dépoli (glassmorphism) : fond translucide + flou de ce qu'il y a derrière + reflet en haut.
+   Ne se voit que s'il y a de la couleur derrière (GlowBlobs, photos). */
+@utility glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-shine);
+}
+
+/* Verre posé sur un élément qui tourne en 3D : sur téléphone, le flou se dessine mal
+   (rectangles parasites). On garde le verre teinté, sans flou. */
+@media (pointer: coarse) {
+  .glass-on-3d {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(255 255 255 / .22);
+  }
 }
 
 /* Bandeau défilant : voir components/motion/Marquee.tsx */
