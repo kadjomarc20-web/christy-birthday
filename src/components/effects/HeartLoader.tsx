@@ -30,6 +30,8 @@ export function HeartLoader({ onReveal, onDone }: Props) {
     const fill = q<SVGPathElement>("#heart-fill");
     const label = q<HTMLDivElement>("[data-label]");
     const count = q<HTMLSpanElement>("[data-count]");
+    const barFill = q<HTMLDivElement>("[data-bar-fill]");
+    const rider = q<HTMLDivElement>("[data-rider]");
 
     const heart = { k: 1, hole: 0, base: 1 };
     const layout = () => {
@@ -65,12 +67,16 @@ export function HeartLoader({ onReveal, onDone }: Props) {
           ease: [0.45, 0, 0.55, 1],
           onUpdate: (p) => {
             count.textContent = String(Math.round(p));
+            barFill.style.width = `${p}%`;
+            rider.style.left = `${p}%`;
             stroke.style.strokeDashoffset = String(1 - p / 100);
           },
         }),
       );
       await pageReady;
       if (stopped) return;
+      // Arrivé au bout, le petit cœur saute de joie avant que tout s'efface
+      await run(animate(rider, { y: [0, -14, 0], scale: [1, 1.25, 1] }, { duration: 0.5 * speed, ease: [0.22, 1, 0.36, 1] }));
       run(animate(label, { opacity: 0, y: 10 }, { duration: 0.4 }));
       await run(animate(fill, { opacity: 1 }, { duration: 0.6 * speed }));
       await tween(1, 1.08, 0.25, (v) => (heart.k = v), [0.22, 1, 0.36, 1]);
@@ -129,9 +135,19 @@ export function HeartLoader({ onReveal, onDone }: Props) {
           </g>
         </g>
       </svg>
-      <div data-label className="absolute inset-x-0 bottom-[9vh] flex flex-col items-center gap-1 text-center text-[#f4b9c8]">
+      <div data-label className="absolute inset-x-0 bottom-[9vh] flex flex-col items-center gap-3 text-center text-[#f4b9c8]">
         <span className="font-serif text-lg italic opacity-80">Une surprise se prépare…</span>
-        <span className="font-serif text-4xl tabular-nums">
+        {/* Barre de progression : un petit cœur glisse au bout du remplissage */}
+        <div className="relative mt-3 h-3.5 w-[min(260px,62vw)] rounded-full border-2 border-[#f4b9c8] p-[2px]">
+          <div data-bar-fill className="h-full w-0 rounded-full bg-[#e58fa8]" />
+          <div data-rider className="absolute top-1/2 left-0 h-9 w-9 -translate-x-1/2 -translate-y-1/2">
+            <svg viewBox="4 8 92 84" className="h-full w-full animate-[beat_1.1s_ease-in-out_infinite] drop-shadow-[0_0_6px_rgba(244,185,200,.6)]">
+              <path d={HEART_PATH} fill="#fde7ee" stroke="#e58fa8" strokeWidth={7} strokeLinejoin="round" />
+              <path d="M66 26 C74 24 80 28 82 35" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.9} />
+            </svg>
+          </div>
+        </div>
+        <span className="font-serif text-sm tabular-nums opacity-70">
           <span data-count>0</span>%
         </span>
       </div>
